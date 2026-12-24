@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#9e1e27">
+<title>Una Navidad para recordar 🎄</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap');
+:root{--red:#a91f2b;--deep:#681923;--green:#176044;--pine:#0d4735;--cream:#fff4d9;--gold:#f5c65b;--ink:#2e211b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:'DM Sans',sans-serif;background-color:#164d3b;background-image:radial-gradient(#ffffff19 1px,transparent 1px);background-size:18px 18px;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;z-index:0;pointer-events:none;top:0;bottom:0;width:12px;background:repeating-linear-gradient(180deg,#c82e38 0 18px,#f6d16e 18px 36px,#fff2d2 36px 54px)}
+body:before{left:0}body:after{right:0}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.65;background-image:radial-gradient(2px 2px at 20px 30px,#fff 50%,transparent 55%),radial-gradient(2px 2px at 80px 120px,#fff 50%,transparent 55%),radial-gradient(3px 3px at 150px 70px,#fff 50%,transparent 55%);background-size:190px 170px;animation:snow 13s linear infinite}
+@keyframes snow{to{background-position:0 340px}}
+.page{position:relative;z-index:2;max-width:850px;margin:auto;padding:22px 28px 42px}
+.lights{height:38px;display:flex;justify-content:space-around;align-items:flex-start;border-top:3px solid #e7c66e;border-radius:50%;margin:0 15px 15px;position:relative}
+.lights span{width:11px;height:16px;border-radius:50% 50% 45% 45%;display:block;margin-top:5px;box-shadow:0 0 12px currentColor;animation:blink 1.7s infinite alternate}
+.lights span:nth-child(4n+1){background:#f8d36b;color:#f8d36b}.lights span:nth-child(4n+2){background:#e84b4b;color:#e84b4b;animation-delay:.4s}.lights span:nth-child(4n+3){background:#76d6a0;color:#76d6a0;animation-delay:.8s}.lights span:nth-child(4n){background:#8ac9ed;color:#8ac9ed;animation-delay:1.2s}
+@keyframes blink{from{opacity:.55;filter:brightness(.8)}to{opacity:1;filter:brightness(1.5)}}
+.mast{text-align:center;color:#ffedc3;font-family:'Press Start 2P',monospace;font-size:9px;line-height:1.9;letter-spacing:.4px;text-shadow:2px 2px #6a1720;margin:0 0 10px}
+.panel{background:var(--cream);border:5px solid #f5d17a;outline:3px solid #681923;box-shadow:0 12px 0 #082f25,0 18px 30px #061d1880;border-radius:9px;padding:clamp(20px,5vw,42px);position:relative}
+.panel:before{content:"✦  MERRY CHRISTMAS  ✦";position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff1cf;padding:5px 12px;font:8px 'Press Start 2P';white-space:nowrap;border:2px solid #f5d17a}
+.hero{text-align:center;padding:12px 0 18px}
+.kicker{font:9px 'Press Start 2P';color:var(--red);line-height:1.8}
+h1{font:800 clamp(34px,8vw,58px)/1.02 'Playfair Display',Georgia,serif;color:var(--deep);margin:13px 0 12px;text-shadow:2px 2px #f5d17a}
+.intro{max-width:510px;margin:0 auto;color:#69564a;font-size:15px;line-height:1.65}
+.stamp{display:inline-block;background:#f5d98e;border:2px dashed #a66b24;color:#75431f;padding:7px 12px;font:8px 'Press Start 2P';margin:17px 0 0;transform:rotate(-2deg)}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0 6px}
+.card{background:#fffaf0;border:3px solid var(--green);border-radius:7px;overflow:hidden;box-shadow:5px 5px 0 #d9bd7f;display:flex;flex-direction:column;min-width:0}
+.card.trip{border-color:var(--red)}
+.art{height:158px;display:grid;place-items:center;position:relative;overflow:hidden;background:#b7e2d1}
+.trip .art{background:#f3d49c}
+.art:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#ffffff12 0 2px,transparent 2px 5px);pointer-events:none}
+.bigemoji{font-size:76px;filter:drop-shadow(3px 4px 0 #ffffff70);z-index:1}
+.ribbon{position:absolute;top:12px;left:-27px;transform:rotate(-35deg);background:var(--green);color:#fff;padding:6px 34px;font:8px 'Press Start 2P';z-index:2}
+.trip .ribbon{background:var(--red)}
+.cardbody{padding:18px;display:flex;flex:1;flex-direction:column}
+.cardbody h2{font:700 25px 'Playfair Display',Georgia,serif;color:var(--deep);margin:0 0 7px}
+.cardbody p{font-size:13px;color:#6c5b4e;line-height:1.55;margin:0 0 12px}
+.details{list-style:none;padding:0;margin:0 0 17px;font-size:12px;line-height:1.9;color:#45372e}
+.details li:before{content:"✦";color:#bd8a28;margin-right:8px}
+.choose{margin-top:auto;border:0;border-radius:4px;padding:14px 10px;background:var(--green);color:#fff8e7;font:9px 'Press Start 2P';line-height:1.8;cursor:pointer;box-shadow:0 4px 0 #083b2a;transition:transform .12s,box-shadow .12s}
+.trip .choose{background:var(--red);box-shadow:0 4px 0 #711822}
+.choose:active{transform:translateY(3px);box-shadow:0 1px 0 #083b2a}
+.foot{text-align:center;color:#ffedc3;font-size:11px;line-height:1.8;margin:23px 0 0;text-shadow:1px 1px #082f25}
+.music{position:fixed;right:20px;bottom:18px;z-index:5;border:2px solid #f5d17a;background:#751d29;color:#fff4d9;border-radius:30px;padding:10px 13px;font-size:11px;font-weight:800;box-shadow:0 4px 0 #3c1017;cursor:pointer}
+.result{display:none;text-align:center;background:#fffaf0;border:3px dashed #bd8a28;padding:25px 18px;margin-top:20px;border-radius:7px}
+.result.show{display:block}
+.result .big{font-size:54px}
+.result h2{font:700 30px 'Playfair Display',Georgia,serif;color:var(--deep);margin:7px 0}
+.result p{font-size:14px;color:#6c5b4e;line-height:1.65}
+.again{background:#176044;color:white;border:0;border-radius:4px;padding:12px 16px;font-weight:800;cursor:pointer}
+.intro-screen{position:fixed;inset:0;z-index:10;background:radial-gradient(circle at center,#267453,#0b382b 72%);display:grid;place-items:center;padding:24px;transition:opacity .65s,visibility .65s}
+.intro-screen.gone{opacity:0;visibility:hidden;pointer-events:none}
+.envelope{max-width:390px;width:100%;text-align:center;color:#fff1cf}
+.gift{font-size:92px;filter:drop-shadow(5px 7px 0 #071f18);animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-9px) rotate(2deg)}}
+.envelope h2{font:700 31px 'Playfair Display',serif;margin:10px 0}
+.envelope p{font-size:14px;line-height:1.6;color:#d7eddf}
+.open{border:3px solid #f6d47a;background:#b52835;color:#fff7df;padding:15px 20px;border-radius:5px;font:10px 'Press Start 2P';line-height:1.8;box-shadow:0 5px 0 #64141e;cursor:pointer;margin-top:13px}
+.open:active{transform:translateY(3px);box-shadow:0 2px 0 #64141e}
+.small{font-size:10px!important;color:#b6d6c4!important;margin-top:16px}
+@media(max-width:600px){body:before,body:after{width:7px}.page{padding:17px 16px 35px}.options{grid-template-columns:1fr;gap:16px}.art{height:135px}.bigemoji{font-size:68px}.panel{padding:25px 15px}.cardbody{padding:16px}.mast{font-size:8px}.music{right:12px;bottom:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="snow"></div>
+<div class="intro-screen" id="intro">
+  <div class="envelope">
+    <div class="gift">🎁</div>
+    <h2>¡Jo, jo, jo!</h2>
+    <p>Hay un regalito navideño esperándote…<br>Como cuando éramos niños. ❤️</p>
+    <button class="open" onclick="openGift()">ABRIR MI REGALO ✨</button>
+    <p class="small">Activa la música y descubre tu sorpresa</p>
+  </div>
+</div>
+<button class="music" id="musicBtn" onclick="toggleMusic()" aria-label="Activar o pausar música">♫ Activar música</button>
+<main class="page">
+  <div class="lights" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <p class="mast">NAVIDAD · EDICIÓN 1995</p>
+  <section class="panel">
+    <header class="hero">
+      <div class="kicker">🎄 TENGO UNA SORPRESA PARA TI 🎄</div>
+      <h1>Un regalo,<br>dos aventuras.</h1>
+      <p class="intro">Esta Navidad quería regalarte algo especial. Pero esta vez tú tienes la última palabra… ¡elige tu propia aventura! ❤️</p>
+      <div class="stamp">HECHO CON AMOR Y NOSTALGIA</div>
+    </header>
+    <section class="options" id="options">
+      <article class="card swim">
+        <div class="art"><span class="ribbon">OPCIÓN 01</span><span class="bigemoji">🏊‍♂️</span></div>
+        <div class="cardbody">
+          <h2>Modo nadador</h2>
+          <p>Un mes para desconectar, moverte y disfrutar del agua.</p>
+          <ul class="details"><li>1 mes de natación en Aqualab</li><li>3 veces por semana</li><li>¡Tu nueva rutina!</li></ul>
+          <button class="choose" onclick="pick('un mes de natación en Aqualab','🏊‍♂️')">¡QUIERO NADAR!</button>
+        </div>
+      </article>
+      <article class="card trip">
+        <div class="art"><span class="ribbon">OPCIÓN 02</span><span class="bigemoji">🌴</span></div>
+        <div class="cardbody">
+          <h2>Escapada a Punta Sal</h2>
+          <p>Un viajecito para cambiar de aire, disfrutar del mar y crear recuerdos juntos.</p>
+          <ul class="details"><li>Pasajes de ida y vuelta</li><li>Destino: Punta Sal</li><li>¡Sol, playa y relax!</li></ul>
+          <button class="choose" onclick="pick('pasajes de ida y vuelta a Punta Sal','🌴')">¡VÁMONOS A LA PLAYA!</button>
+        </div>
+      </article>
+    </section>
+    <section class="result" id="result">
+      <div class="big" id="emoji">💝</div>
+      <h2>¡Tenemos un ganador!</h2>
+      <p id="message"></p>
+      <p>¡Qué emoción! Este regalo viene con mucho amor y ganas de verte feliz. ❤️</p>
+      <button class="again" onclick="resetChoice()">CAMBIAR MI ELECCIÓN</button>
+    </section>
+  </section>
+  <footer class="foot">⭐ FELIZ NAVIDAD ⭐<br>Con mucho amor, para ti. ❤️</footer>
+</main>
+<script>
+let audioCtx = null, musicTimer = null, musicOn = false, noteIndex = 0;
+const melody = [659.25,659.25,659.25,0,659.25,659.25,659.25,0,659.25,783.99,523.25,587.33,659.25,0,698.46,698.46,698.46,698.46,698.46,659.25,659.25,659.25,659.25,587.33,587.33,659.25,587.33,0,783.99];
+
+function bell(freq, when, duration) {
+  if (!audioCtx || !freq) return;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  const overtone = audioCtx.createOscillator();
+  const overtoneGain = audioCtx.createGain();
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(freq, when);
+  overtone.type = "sine";
+  overtone.frequency.setValueAtTime(freq * 2.01, when);
+  gain.gain.setValueAtTime(0.0001, when);
+  gain.gain.exponentialRampToValueAtTime(0.12, when + 0.018);
+  gain.gain.exponentialRampToValueAtTime(0.0001, when + duration);
+  overtoneGain.gain.setValueAtTime(0.0001, when);
+  overtoneGain.gain.exponentialRampToValueAtTime(0.025, when + 0.015);
+  overtoneGain.gain.exponentialRampToValueAtTime(0.0001, when + duration * 0.7);
+  osc.connect(gain); gain.connect(audioCtx.destination);
+  overtone.connect(overtoneGain); overtoneGain.connect(audioCtx.destination);
+  osc.start(when); overtone.start(when);
+  osc.stop(when + duration + 0.03);
+  overtone.stop(when + duration + 0.03);
+}
+
+async function startMusic() {
+  if (musicOn) return;
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextClass) {
+    document.getElementById("musicBtn").textContent = "♫ Audio no disponible";
+    return;
+  }
+  try {
+    audioCtx = audioCtx || new AudioContextClass();
+    await audioCtx.resume();
+    musicOn = true;
+    document.getElementById("musicBtn").textContent = "♫ Pausar música";
+    const playPhrase = () => {
+      if (!musicOn || !audioCtx) return;
+      const now = audioCtx.currentTime + 0.05;
+      for (let i = 0; i < 4; i++) {
+        const note = melody[noteIndex % melody.length];
+        if (note) bell(note, now + i * 0.36, 0.30);
+        noteIndex++;
+      }
+      musicTimer = window.setTimeout(playPhrase, 1450);
+    };
+    playPhrase();
+  } catch (error) {
+    document.getElementById("musicBtn").textContent = "♫ Toca para activar música";
+  }
+}
+
+function stopMusic() {
+  musicOn = false;
+  window.clearTimeout(musicTimer);
+  if (audioCtx && audioCtx.state === "running") audioCtx.suspend();
+  document.getElementById("musicBtn").textContent = "♫ Activar música";
+}
+
+async function toggleMusic() {
+  if (musicOn) stopMusic();
+  else await startMusic();
+}
+
+async function openGift() {
+  document.getElementById("intro").classList.add("gone");
+  await startMusic();
+}
+
+function pick(choice, emoji) {
+  document.getElementById("emoji").textContent = emoji;
+  document.getElementById("message").textContent =
+    "Tu regalo elegido es: " + choice + ". ¡Qué emoción preparar esta sorpresa contigo!";
+  document.getElementById("result").classList.add("show");
+  document.getElementById("options").style.display = "none";
+  document.getElementById("result").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function resetChoice() {
+  document.getElementById("result").classList.remove("show");
+  document.getElementById("options").style.display = "grid";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+</script>
+</body>
+</html>
